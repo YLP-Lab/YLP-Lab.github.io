@@ -2,6 +2,8 @@
 layout: about
 title: about
 permalink: /
+lang: en
+page_id: about
 subtitle: >
   <span class="ylp-role-badge">Yangtze River Chair Scholar</span>
   <span class="ylp-role-sep">|</span>

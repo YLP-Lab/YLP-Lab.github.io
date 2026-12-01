@@ -23,5 +23,10 @@ module.exports = {
     // and page chrome (scroll-progress bar, ToC) bleeds through a zoomed image.
     "medium-zoom-overlay",
     "medium-zoom-image--opened",
+    "ylp-lang-nav-item",
+    "ylp-lang-toggle",
+    "ylp-lang-opt",
+    "ylp-lang-divider",
+    "is-active",
   ],
 };

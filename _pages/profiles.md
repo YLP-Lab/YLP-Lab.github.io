@@ -1,6 +1,8 @@
 ---
 layout: page
 permalink: /people/
+lang: en
+page_id: people
 title: people
 description: Members of the Cancer Precision Medicine & Translational Oncology Laboratory (YPLab) at the Health Science Center, Ningbo University.
 nav: true

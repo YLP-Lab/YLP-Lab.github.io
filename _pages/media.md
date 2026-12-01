@@ -1,6 +1,8 @@
 ---
 layout: page
 permalink: /media/
+lang: en
+page_id: media
 title: media
 description: Special events, member milestones, defense announcements, and success stories from the YPLab at Health Science Center, Ningbo University.
 nav: true

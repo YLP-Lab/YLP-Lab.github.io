@@ -1,0 +1,19 @@
+site_meta:
+  first_name: "Prof. Lim Yoon Pin"
+  contact_note: "Health Science Center, Ningbo University · Ningbo, Zhejiang, China"
+  description: "Cancer Precision Medicine & Translational Oncology Laboratory led by Prof. Lim Yoon Pin at Health Science Center, Ningbo University."
+  footer_text: "Health Science Center, Ningbo University. All rights reserved."
+
+ui:
+  brand_name: "Prof. Lim Yoon Pin"
+  selected_publications: "selected publications"
+  copyright_prefix: "Copyright"
+  search_title: "Search"
+  search_aria: "Open search"
+  search_placeholder: "Type to start searching"
+  theme_title: "Change theme"
+  theme_aria: "Change color theme"
+  bib_filter_placeholder: "Type to filter"
+  lang_toggle_label: "中文"
+  lang_toggle_title: "切换到简体中文"
+  lang_toggle_aria: "Switch language to Simplified Chinese"

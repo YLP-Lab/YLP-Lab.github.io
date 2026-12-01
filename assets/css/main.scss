@@ -1,13 +1,14 @@
 ---
 # Only the main Sass file needs front matter (the dashes are enough)
 ---
+
 @charset "utf-8";
 
 @use "sass:math";
 @use "sass:string";
 
 @use "variables" with (
-  $max-content-width: {{ site.max_width | default: "930px" }}
+  $max-content-width: {{site.max_width | default: "930px"}}
 );
 
 @use "themes";
@@ -38,7 +39,10 @@
 footer.fixed-bottom,
 footer.sticky-bottom {
   display: none !important;
-  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease !important;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    visibility 0.3s ease !important;
   transform: translateY(0) !important;
   opacity: 1 !important;
   visibility: visible !important;
@@ -63,7 +67,10 @@ footer.sticky-bottom {
   justify-content: center !important;
   color: var(--global-theme-color) !important;
   padding: 0 !important;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.25s ease !important;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    filter 0.25s ease !important;
   filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
 
   &:hover {
@@ -162,17 +169,18 @@ nav#navbar {
 .navbar-brand {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 0.75rem !important;
-  font-size: 1.45rem !important;
+  gap: 0.65rem !important;
+  font-size: clamp(1.12rem, 1.75vw, 1.38rem) !important;
   font-weight: 700 !important;
   letter-spacing: -0.015em !important;
   line-height: 1.2 !important;
   padding-top: 0.15rem !important;
   padding-bottom: 0.15rem !important;
-  margin-right: 1.5rem !important;
+  margin-right: 0.75rem !important;
+  white-space: nowrap !important;
 
   .font-weight-bold {
-    font-size: 1.45rem !important;
+    font-size: clamp(1.12rem, 1.75vw, 1.38rem) !important;
     font-weight: 700 !important;
   }
 
@@ -234,4 +242,108 @@ nav#navbar {
   }
 }
 
+/* Bilingual Language Toggle Button (EN / 中文) */
+.ylp-lang-nav-item {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.45rem;
+}
 
+.ylp-lang-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.25rem;
+  padding: 0.22rem 0.65rem !important;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  font-size: 0.82rem !important;
+  line-height: 1.3;
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color-light) !important;
+  white-space: nowrap;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color) !important;
+    transform: translateY(-1px);
+    text-decoration: none !important;
+  }
+
+  .ylp-lang-opt.is-active {
+    color: var(--global-theme-color);
+    font-weight: 700;
+  }
+
+  .ylp-lang-divider {
+    opacity: 0.5;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+  #navbar .navbar-menu-list .nav-link {
+    padding-left: 0.4rem !important;
+    padding-right: 0.4rem !important;
+    font-size: 0.92rem;
+  }
+
+  .ylp-lang-nav-item {
+    margin-left: 0.25rem;
+  }
+
+  .ylp-lang-toggle {
+    padding: 0.2rem 0.52rem !important;
+    font-size: 0.78rem !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ylp-lang-nav-item {
+    margin-left: 0;
+    margin-top: 0.4rem;
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* Landing Page Bottom Social Contact Icons — Normal Size */
+.social .contact-icons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.05rem;
+  font-size: 1.55rem !important;
+  margin-bottom: 0.5rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: transform 0.15s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    img {
+      width: 1.5rem !important;
+      height: 1.5rem !important;
+      margin-bottom: 0 !important;
+    }
+
+    svg {
+      width: 1.5rem !important;
+      height: 1.5rem !important;
+      margin-bottom: 0 !important;
+
+      image {
+        width: 1.5rem !important;
+        height: 1.5rem !important;
+      }
+    }
+  }
+}

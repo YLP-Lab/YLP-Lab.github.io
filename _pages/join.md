@@ -1,6 +1,8 @@
 ---
 layout: page
 permalink: /join/
+lang: en
+page_id: join
 title: join us
 description: Join Our Research Group — Opportunities for Postdoctoral Fellows and Ph.D. Candidates at the YPLab, Ningbo University.
 nav: true

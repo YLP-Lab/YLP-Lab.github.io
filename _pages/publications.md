@@ -1,6 +1,8 @@
 ---
 layout: page
 permalink: /publications/
+lang: en
+page_id: publications
 title: publications
 description: Peer-reviewed publications by Prof. Lim Yoon Pin and the YPLab in reversed chronological order.
 nav: true

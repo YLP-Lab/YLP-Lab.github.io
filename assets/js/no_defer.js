@@ -60,9 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 4. Table Theme & Bootstrap Classes
   const compatBootstrap = Boolean(window.alFolio && window.alFolio.compatBootstrap);
   const computedTheme =
-    typeof window.determineComputedTheme === "function"
-      ? window.determineComputedTheme()
-      : document.documentElement.dataset.theme || "light";
+    typeof window.determineComputedTheme === "function" ? window.determineComputedTheme() : document.documentElement.dataset.theme || "light";
 
   document.querySelectorAll("table").forEach((table) => {
     if (computedTheme === "dark") {
@@ -88,18 +86,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 5. Keep bottom footer only on the main page (/), remove from all other pages
+  // 5. Keep bottom footer only on the main page (/ and /zh/), remove from all other pages
   const footer = document.querySelector("footer.fixed-bottom, footer.sticky-bottom");
   if (footer) {
     const cleanPath = window.location.pathname.replace(/\/index\.html$/, "/");
-    const isMainPage = cleanPath === "/" || cleanPath === "/al-folio/";
+    const isMainPage = cleanPath === "/" || cleanPath === "/zh/" || cleanPath === "/al-folio/" || cleanPath === "/al-folio/zh/";
 
     if (!isMainPage) {
       footer.remove();
     } else {
       let hideFooterTimer = null;
-      const getScrollTop = () =>
-        window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const getScrollTop = () => window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
       let lastScrollY = getScrollTop();
 
       const scheduleFooterHide = () => {
@@ -160,21 +157,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const navContainer = document.querySelector("#navbar .container");
     if (!navContainer) return;
 
+    const isZh = (document.documentElement.lang || "").toLowerCase().startsWith("zh") || /^\/zh(\/|$)/.test(window.location.pathname);
     let brand = navContainer.querySelector(".navbar-brand");
     const logoSrc = "/assets/img/Logo.png";
+    const brandName = isZh ? "林允斌教授" : "Prof. Lim Yoon Pin";
+    const brandHref = isZh ? "/zh/" : "/";
+    const logoAlt = isZh ? "YPLab 实验室标志" : "YPLab Logo";
 
     if (!brand) {
       brand = document.createElement("a");
       brand.className = "navbar-brand title font-weight-lighter";
-      brand.href = "/";
-      brand.innerHTML = '<img src="' + logoSrc + '" alt="YPLab Logo" class="ylp-navbar-logo"><span class="font-weight-bold">Prof. Lim Yoon Pin</span>';
+      brand.href = brandHref;
+      brand.innerHTML =
+        '<img src="' + logoSrc + '" alt="' + logoAlt + '" class="ylp-navbar-logo"><span class="font-weight-bold">' + brandName + "</span>";
       navContainer.insertBefore(brand, navContainer.firstChild);
     } else {
       if (!brand.querySelector(".ylp-navbar-logo")) {
         const img = document.createElement("img");
         img.className = "ylp-navbar-logo";
         img.src = logoSrc;
-        img.alt = "YPLab Logo";
+        img.alt = logoAlt;
         brand.insertBefore(img, brand.firstChild);
       }
     }

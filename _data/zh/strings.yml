@@ -1,0 +1,19 @@
+site_meta:
+  first_name: "林允斌教授"
+  contact_note: "宁波大学医学部 · 中国浙江宁波"
+  description: "宁波大学医学部林允斌教授领导的癌症精准医学与转化肿瘤学实验室（YPLab）。"
+  footer_text: "宁波大学医学部。保留所有权利。"
+
+ui:
+  brand_name: "林允斌教授"
+  selected_publications: "精选论文"
+  copyright_prefix: "版权所有"
+  search_title: "搜索"
+  search_aria: "打开搜索"
+  search_placeholder: "输入关键词开始搜索"
+  theme_title: "切换主题"
+  theme_aria: "切换配色主题"
+  bib_filter_placeholder: "输入关键词筛选论文"
+  lang_toggle_label: "EN"
+  lang_toggle_title: "Switch to English"
+  lang_toggle_aria: "切换至英文"
